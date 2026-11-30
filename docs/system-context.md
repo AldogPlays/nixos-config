@@ -318,6 +318,13 @@ bootstrap hosts keep their normal roaming behavior.
 
 ## Desktop components
 
+I use Wootility to configure Wooting keyboards. `home/jeffreyc/packages.nix`
+installs version 5.4.2 from the pinned unstable input because stable's 5.3.1
+download returns HTTP 403. `modules/nixos/hyprland.nix` supplies the keyboard
+udev rules, including on portable hosts. Launch it from Rofi or run `wootility`; it starts
+on demand without a new background service. The existing udev service grants
+the active local user device access. Keyboard profiles remain user-managed.
+
 My desk has an upside-down Acer KG251Q centered above the P2510S, with the
 laptop on the lower display's left. `hosts/nixos/monitors.lua` matches EDID
 descriptions; it is not used by portable bootstrap hosts. Both external screens

@@ -214,6 +214,8 @@ in
       moonlight
       tigervnc
       modrinth-app
+      # Stable's Wootility 5.3.1 download is unavailable; use the pinned 5.4.2.
+      pkgsUnstable.wootility
       # Official desktop client, including graphical Codex, from the pinned input.
       pkgsUnstable.chatgpt
 
