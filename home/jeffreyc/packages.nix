@@ -153,6 +153,7 @@ let
         describe ${pkgs.kdePackages.dolphin} org.kde.dolphin 'Files'
         describe ${pkgs.steam} steam 'Steam games'
         describe ${pkgs.system-config-printer} system-config-printer 'Printer settings'
+        describe ${pkgsUnstable.wootility} wootility 'Keyboard settings'
         describe ${pkgs.rofi} rofi-theme-selector 'Change system theme'
         desktop-file-edit --set-name='Theme Selector' "$out/share/applications/rofi-theme-selector.desktop"
         desktop-file-edit --set-key=Exec --set-value=theme-menu "$out/share/applications/rofi-theme-selector.desktop"
