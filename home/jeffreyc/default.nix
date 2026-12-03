@@ -7,6 +7,7 @@
 
 {
   _module.args.monitorConfiguration = lib.mkDefault null;
+  _module.args.moonlightStreamingWorkaround = lib.mkDefault false;
 
   imports = [
     ./packages.nix

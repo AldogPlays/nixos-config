@@ -25,6 +25,7 @@ in
   networking.hostName = "nixos";
   home-manager.users.jeffreyc = {
     _module.args.monitorConfiguration = ./monitors.lua;
+    _module.args.moonlightStreamingWorkaround = true;
     # Prefer the desk interface when present, with ordinary fallback when unplugged.
     # A user fragment avoids restarting the running audio session on activation.
     xdg.configFile."wireplumber/wireplumber.conf.d/51-rode-ai1.conf".text = builtins.toJSON {

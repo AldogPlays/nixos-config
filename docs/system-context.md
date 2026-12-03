@@ -130,8 +130,9 @@ including its Java runtimes and game libraries. Launch it from Rofi or run
 `ModrinthApp`; it adds no background service. Minecraft instances, mods and
 account sign-ins remain user-managed.
 
-Moonlight Qt is declared in `home/jeffreyc/packages.nix` from pinned stable
-nixpkgs with the local theme adapter in `packages/moonlight-theme.nix`.
+Moonlight Qt is declared in `home/jeffreyc/packages.nix`. The local package in
+`packages/moonlight-theme.nix` pins upstream 6.2.0 with its source hash and uses
+the stable input's dependencies; the system inputs are not broadly upgraded.
 Moonlight forces Qt Quick Material instead of using the KDE widget palette;
 the adapter supplies the shared colors, font and appearance, replaces hardcoded
 backgrounds and section-heading colors, and recolors white interface icons for
@@ -142,6 +143,25 @@ Native control layouts, artwork and streamed video stay unchanged.
 Launch **Moonlight** from Rofi or run `moonlight`; it starts on demand
 without a new background service. Paired hosts and streaming preferences remain
 user-managed.
+
+My Lenovo enables `moonlightStreamingWorkaround` in `hosts/nixos/default.nix`.
+The package wrapper defaults to VA-API decoding and EGL rendering through
+`FORCE_VAAPI=1` and `PREFER_VULKAN=0`; these variables are local to Moonlight and
+can be overridden for diagnosis. The package also requests no audio/video QoS
+marking from the host. Portable hosts leave these workarounds disabled, keeping
+upstream renderer selection and priority requests.
+
+On 2026-11-22, Vulkan-rendered trials repeatedly overflowed the video queue;
+VA-API/EGL felt substantially better but did not eliminate all slowdowns.
+Packet capture confirmed that the patched client changed Apollo video traffic
+from DSCP 40 to unmarked DSCP 0. A roughly 108-second 1440p/120 FPS HEVC trial at
+40 Mbps then had no queue overflows or unrecoverable frames and felt acceptable.
+This short trial does not prove long-term stability or establish a maximum
+bitrate. V-Sync and frame pacing remained off. These streaming preferences stay
+in my writable Moonlight settings rather than being forced by Nix. On the
+Windows host I also enabled Apollo's AMD HRD enforcement; this repository does
+not manage that host setting. The workarounds are a usable baseline, not a
+confirmed root-cause fix.
 
 The kernel selection is `pkgs.linuxPackages_latest` from the stable input. Recent
 hardware support is a consideration when reviewing that choice, but a specific
@@ -315,6 +335,15 @@ I update the pin; to restore roaming, I remove the service and clear the profile
 `802-11-wireless.bssid` with `nmcli connection modify Hermes-Trusted
 802-11-wireless.bssid ""`, then reconnect. Other saved networks and portable
 bootstrap hosts keep their normal roaming behavior.
+
+During the 2026-11-22 remote-play diagnosis, temporarily clearing the pin on the
+same 5 GHz radio brought back bursts of unrecoverable video frames about five
+minutes apart. NetworkManager's last-scan completion timestamp aligned with the
+second burst. Severe packet loss also recurred with the pin restored, fullscreen
+confirmed, a 60 FPS stream, and no change to NetworkManager's scan timestamp.
+The scan pin addresses only those scan interruptions. The Moonlight workarounds
+above address the remaining streaming symptoms; negotiated Wi-Fi link rate alone
+does not establish a usable streaming bitrate.
 
 ## Desktop components
 
@@ -623,8 +652,10 @@ The pinned nixpkgs wrapper supplies its FHS runtime and selects XWayland for the
 bundled Qt version. Its built-in interface is outside shared-theme coverage;
 document contents and writable preferences remain user-managed. The shared NixOS
 desktop module installs Microsoft's `corefonts`, including Times New Roman's
-four styles, for document compatibility. Fontconfig exposes them system-wide;
-ONLYOFFICE picks them up when reopened, without an additional service.
+four styles, for document compatibility. Fontconfig exposes them system-wide.
+The ONLYOFFICE wrapper also copies the core font files into its isolated
+`/usr/share/fonts` tree because its document-font scanner skips Nix's symlinks.
+Reopening the editor regenerates its font menu without an additional service.
 The local package override passes `--xdg-desktop-portal=default` on every launch,
 using the existing GTK file portal for open/save dialogs outside the editor
 process. This avoids the unreadable text observed in its in-process GTK picker,

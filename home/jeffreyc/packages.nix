@@ -6,12 +6,16 @@
   pkgsUnstable,
   desktopTheme,
   packetTracerEnable,
+  moonlightStreamingWorkaround,
   ...
 }:
 
 let
   theme = desktopTheme;
-  moonlight = pkgs.callPackage ../../packages/moonlight-theme.nix { inherit desktopTheme; };
+  moonlight = pkgs.callPackage ../../packages/moonlight-theme.nix {
+    inherit desktopTheme;
+    streamingWorkaround = moonlightStreamingWorkaround;
+  };
   # Keep GTK file dialogs outside ONLYOFFICE's bundled toolkit process.
   onlyoffice = pkgs.onlyoffice-desktopeditors.override {
     buildFHSEnv =
@@ -21,6 +25,12 @@ let
         // {
           # Native GTK dialogs resolve the shared UI font through /usr/share/fonts.
           targetPkgs = p: args.targetPkgs p ++ [ (lib.getAttrFromPath theme.typography.package p) ];
+          # ONLYOFFICE's document-font scanner skips the FHS tree's symlinks.
+          extraBuildCommands = (args.extraBuildCommands or "") + ''
+            mkdir -p "$out/usr/share/fonts/onlyoffice-corefonts"
+            cp -L ${pkgs.corefonts}/share/fonts/truetype/*.ttf \
+              "$out/usr/share/fonts/onlyoffice-corefonts/"
+          '';
           runScript = "${args.runScript} --xdg-desktop-portal=default";
         }
       );

@@ -595,7 +595,10 @@ native warning and confirmation dialogs can render their message and buttons.
 
 Microsoft's core fonts, including Times New Roman in regular, bold, italic and
 bold italic, are installed system-wide through `fonts.packages` in
-`modules/nixos/hyprland.nix`. Reopen ONLYOFFICE after adding fonts, then select
+`modules/nixos/hyprland.nix`. The ONLYOFFICE wrapper in
+`home/jeffreyc/packages.nix` also copies these font files into its isolated
+`/usr/share/fonts` tree: its document-font scanner skips the symlinks used by
+Nix's font directories. Reopen ONLYOFFICE after activation, then select
 **Times New Roman** from the document's font menu.
 
 Ark supplies native **Extract** and **Compress** context-menu actions and is the
