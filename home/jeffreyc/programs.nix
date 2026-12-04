@@ -204,6 +204,11 @@ in
 {
   home.packages = [ darktable ];
 
+  services.syncthing = {
+    enable = true;
+    tray.enable = true;
+  };
+
   # Keep the client and its modification pinned together; no downloaded code updater.
   programs.vesktop = {
     enable = true;
