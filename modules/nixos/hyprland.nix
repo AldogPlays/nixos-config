@@ -156,6 +156,12 @@ in
   # Supplies Steam's runtime, 32-bit graphics/audio and controller udev rules.
   programs.steam.enable = true;
 
+  # Craft Launcher downloads AppImages; run them through Nix's FHS runtime.
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   services.udev.packages = [
     # Device access for the Wootility application supplied through Home Manager.
     pkgs.wooting-udev-rules

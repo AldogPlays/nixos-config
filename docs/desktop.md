@@ -215,6 +215,26 @@ for their filled and selected states. Avatars, attachments, server artwork and
 video retain their original colors. I reopen Vesktop after a theme rebuild;
 future Discord interface changes may require token updates.
 
+### Craft creative apps
+
+I open **ArtCraft Launcher** from Rofi or run `artcraft-launcher`. It provides
+one catalog for PhotoCraft, LightCraft, VectorCraft, FilmCraft and the other
+[Craft apps](https://github.com/storytold/craft-launcher); each editor opens in
+its own window. I choose which apps to install inside the launcher.
+
+`home/jeffreyc/packages.nix` installs the version pinned in
+`packages/artcraft-launcher.nix` from the official Linux release, with its
+published SHA-256 checksum. I update the launcher through that package and a
+system rebuild. It starts on demand; no autostart service is configured.
+
+The launcher installs editors as AppImages under `~/Applications`, with menu
+entries in `~/.local/share/applications`. `modules/nixos/hyprland.nix` enables
+`appimage-run` and its systemd-binfmt registration so those downloads run on
+NixOS, both from the hub and from the app menu. The runner starts only when an
+AppImage is opened. Editor installs, updates, preferences and projects remain
+user-managed outside Nix; rebuilding reproduces the hub and compatibility
+runtime, while those editor downloads are separate from `flake.lock`.
+
 ### Photo editing with darktable
 
 I open **Darktable** from Rofi or run `darktable`. It starts on demand, with no

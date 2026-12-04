@@ -97,6 +97,16 @@ on 2026-11-12 the stable input's 1.15.10 produced a blank page with
 The updated revision rendered the login screen with the same Vesktop version
 and privacy settings. Signed-in chat and calls were not covered by that test.
 
+ArtCraft Launcher is declared in `home/jeffreyc/packages.nix` using the official
+binary release pinned with its published checksum in `packages/artcraft-launcher.nix`.
+It is an on-demand catalog and installer for the separate Craft editors, with
+no configured autostart service. I choose editors inside the hub; their AppImages
+and updates remain user-managed in `~/Applications`, outside the Nix generation.
+The shared desktop module enables `appimage-run` and systemd-binfmt integration
+so downloaded editors can open on NixOS. A fresh bootstrap reproduces the launcher
+and runtime; it does not preinstall my chosen editors. See the
+[desktop guide](desktop.md#craft-creative-apps) for launch and update behavior.
+
 Darktable is declared in `home/jeffreyc/programs.nix` from pinned stable nixpkgs.
 The `darktable` command and desktop launcher select a generated native GTK stylesheet using
 temporary `--conf` overrides. Interface colors and typography follow the shared

@@ -206,6 +206,7 @@ in
     ++ [
       (lib.hiPrio launcherEntries)
       # Desktop applications
+      (callPackage ../../packages/artcraft-launcher.nix { })
       onlyoffice
       kdePackages.dolphin
       # Expose the MTP D-Bus service and kiod plugin already in Dolphin's closure.
