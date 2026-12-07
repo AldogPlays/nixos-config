@@ -80,7 +80,6 @@ in
   xdg.desktopEntries = {
     Waydroid = {
       name = "Waydroid";
-      noDisplay = true;
       genericName = "Android";
       exec = "${openAndroid}/bin/waydroid-open";
       icon = "waydroid";
@@ -92,7 +91,6 @@ in
     };
     waydroid-setup = {
       name = "Set Up Aurora Store";
-      noDisplay = true;
       exec = "${setup}/bin/waydroid-setup";
       icon = "waydroid";
       categories = [ "Utility" ];
@@ -105,12 +103,5 @@ in
       ${lib.escapeShellArg "${config.xdg.dataHome}/user-places.xbel"} \
       ${lib.escapeShellArg "${config.home.homeDirectory}/Waydroid"} \
       'Waydroid'
-  '';
-
-  # Waydroid preserves NoDisplay while refreshing its exported launchers.
-  # Keep recovery/setup apps hidden and descriptions on writable app exports.
-  home.activation.waydroidInstagramLauncher = lib.hm.dag.entryAfter [ "createDesktopDirectories" ] ''
-    run ${pkgs.python3}/bin/python3 ${../../scripts/waydroid-launcher-policy.py} \
-      ${lib.escapeShellArg "${config.xdg.dataHome}/applications"}
   '';
 }

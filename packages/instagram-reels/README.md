@@ -122,12 +122,12 @@ app but disable it for the Android user, then apply my desktop launcher policy:
 ```bash
 adb shell pm disable-user --user 0 com.instagram.android
 adb shell cmd uimode night no
-nix shell --inputs-from . nixpkgs#python3 --command python3 \
-  scripts/waydroid-launcher-policy.py ~/.local/share/applications
+launcher-policy ~/.local/share/applications
 ```
 
-Run the last command from the repository. Home Manager also reapplies that
-`NoDisplay` policy on activation when the original desktop entry exists.
+The last command is installed by the shared launcher module. Home Manager also
+reapplies that `NoDisplay` policy on activation when the original desktop entry
+exists.
 Waydroid preserves the flag while refreshing its writable desktop files.
 The theme and enabled-package state are saved Android preferences, separate from
 the APK patch and Nix generation. No account data is removed.

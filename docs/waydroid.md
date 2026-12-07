@@ -42,11 +42,12 @@ retained. The patched package has its own sign-in and uses the existing Android
 media folder.
 
 Only the patched package is visible in the desktop launcher, named **Instagram**.
-The Home Manager activation in `home/jeffreyc/waydroid.nix` runs
-`scripts/waydroid-launcher-policy.py` to set `NoDisplay=true` in the original
-Waydroid desktop entry. It preserves a backup before its first edit and leaves
-the entry writable; Waydroid retains this flag when refreshing its exports.
-On a fresh setup, apply the launcher policy after installing the Android apps.
+The shared launcher module in `home/jeffreyc/launchers.nix` runs
+`launcher-policy` during Home Manager activation to set `NoDisplay=true` in the
+original Waydroid desktop entry. It preserves a backup before its first edit and
+leaves the entry writable; Waydroid retains this flag when refreshing its exports.
+On a fresh setup, run `launcher-policy ~/.local/share/applications` after
+installing the Android apps.
 The package IDs and recovery commands are in the package guide below.
 
 Android's saved system appearance is light (`adb shell cmd uimode night no`),

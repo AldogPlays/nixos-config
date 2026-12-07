@@ -614,11 +614,12 @@ dedicated media-player, mail, or general GUI editor defaults; I keep those roles
 open rather than installing a bundle.
 
 The application menu uses declarative desktop-entry overrides in
-`home/jeffreyc/packages.nix` for short descriptions and hidden utility entries.
+`home/jeffreyc/launchers.nix` for short descriptions and hidden utility entries.
 Upstream MIME associations, actions and launch arguments are preserved. Rofi's
 own overrides are also linked into my user application directory, ahead of the
 original entries that its wrapper prepends to `XDG_DATA_DIRS`. The writable
-Android/game exports are updated by the existing activation helper; Waydroid
+Android/game exports are updated by the same module's `launcher-policy` command
+at Home Manager activation or on demand, preserving first-edit backups; Waydroid
 preserves its custom visibility and description fields on refresh. **Theme
 Selector** launches the existing `theme-menu` command, shared with Meta+Ctrl+T,
 to choose and apply the system theme. The upstream Rofi-only picker is replaced

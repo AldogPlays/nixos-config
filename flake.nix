@@ -202,6 +202,35 @@
               touch "$out"
             '';
         full-edges = pkgs.callPackage ./packages/hyprland-full-edges { };
+        launcher-policy =
+          let
+            home = inputs.self.nixosConfigurations.nixos.config.home-manager.users.jeffreyc;
+            package = name: builtins.head (builtins.filter (p: p.name == name) home.home.packages);
+            entries = package "launcher-entries";
+          in
+          assert
+            home.xdg.dataFile."applications/rofi.desktop".source
+            == "${entries}/share/applications/rofi.desktop";
+          assert
+            home.xdg.dataFile."applications/rofi-theme-selector.desktop".source
+            == "${entries}/share/applications/rofi-theme-selector.desktop";
+          assert
+            home.xdg.desktopEntries.Waydroid.noDisplay && home.xdg.desktopEntries.waydroid-setup.noDisplay;
+          pkgs.runCommand "launcher-policy-checks"
+            {
+              nativeBuildInputs = [ pkgs.python3 ];
+              LAUNCHER_POLICY = "${package "launcher-policy"}/bin/launcher-policy";
+              LAUNCHER_ENTRIES = entries;
+              ALACRITTY_ENTRY = "${pkgs.alacritty}/share/applications/Alacritty.desktop";
+              ARK_ENTRY = "${pkgs.kdePackages.ark}/share/applications/org.kde.ark.desktop";
+            }
+            ''
+              export PYTHONDONTWRITEBYTECODE=1
+              cp -r ${./scripts} scripts
+              cp -r ${./tests} tests
+              python3 -m unittest discover -s tests -p test_launcher_policy.py -v
+              touch "$out"
+            '';
         hermes-vpn = pkgs.runCommand "hermes-vpn-checks" { nativeBuildInputs = [ pkgs.python3 ]; } ''
           export PYTHONDONTWRITEBYTECODE=1
           cp -r ${./scripts} scripts

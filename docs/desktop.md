@@ -164,18 +164,23 @@ in `dotfiles/hypr/hyprland.lua`.
 
 The app launcher shows short descriptions beside application names. Hidden
 utilities remain available through shortcuts, commands, file associations and
-context menus. `home/jeffreyc/packages.nix` preserves upstream desktop entries
-while hiding Ark, Gwenview, qpdfview, the Packet Tracer PTSA handler, the CUPS
-web interface, the NixOS manual, Rofi itself, uuctl, Wiremix and XTerm. Rofi's
+context menus. `home/jeffreyc/launchers.nix` owns descriptions, visibility and
+entry placement for both packaged applications and writable app exports. It
+preserves upstream desktop entries while hiding Ark, Gwenview, qpdfview, the
+Packet Tracer PTSA handler, the CUPS web interface, the NixOS manual, Rofi itself,
+uuctl, Wiremix and XTerm. Rofi's
 own overrides live in my user application directory so its package wrapper
 cannot give the original entries priority. **Print Settings** remains available
 for printer administration. **Theme Selector** shows **Change system theme** and
 opens the same system theme menu as Meta+Ctrl+T. Both launch `theme-menu` to
 choose and apply the declarative desktop preset. Waydroid and Aurora setup
-launchers are hidden in `home/jeffreyc/waydroid.nix`. The activation helper
+launchers are hidden by the same launcher module. Its activation helper
 preserves writable Android/game exports while hiding Aurora Store and the
 recovery Instagram entry and adding descriptions to Instagram and the existing
-EA App shortcut. No launcher service is added.
+EA App shortcut. I can reapply those writable-entry rules after installing an app
+with `launcher-policy ~/.local/share/applications`. Missing exports are skipped;
+first-edit backups and unrelated desktop-entry fields are preserved. The helper
+runs on demand and during Home Manager activation; no launcher service is added.
 
 ### Discord with Vesktop
 
