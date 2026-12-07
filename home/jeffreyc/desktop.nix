@@ -407,6 +407,7 @@ in
         "@UNFOCUSED_OPACITY@"
         "@WAYBAR_POLICY@"
         "@WAYBAR_SYSTEMCTL@"
+        "@WALLPAPER_POLICY@"
         "@WORKSPACE_WALLPAPERS@"
         "@WALLPAPER_INTERVAL@"
         "@HYPRMOSAIC_PLUGIN@"
@@ -438,6 +439,7 @@ in
         (toString theme.material.unfocusedOpacity)
         "${../../dotfiles/hypr/waybar-policy.lua}"
         "${pkgs.systemd}/bin/systemctl"
+        "${../../dotfiles/hypr/wallpaper-policy.lua}"
         "${workspaceWallpapers}"
         (toString wallpaperInterval)
         "${hyprmosaic}/lib/libhyprmosaic.so"

@@ -60,7 +60,10 @@ The plugin refuses a mismatched compositor ABI; do not bypass that check.
 Review compatibility when changing the Hyprland input. Plugins run in the
 compositor process, so a plugin defect can still disrupt the entire session.
 
-`dotfiles/hypr/hyprland.lua` schedules the one-shot helper at startup/reload,
+`dotfiles/hypr/hyprland.lua` loads `wallpaper-policy.lua` once, passing the
+packaged preparation command and rotation interval from `desktop.nix`.
+That module owns known workspace IDs, event coalescing, startup preparation and
+the aligned rotation timer. It schedules the one-shot helper at startup/reload,
 output changes, quarter-hour boundaries, and newly encountered extra workspace
 IDs. A 1ms timer coalesces preparation requests. Ordinary numbered switches do
 not start any wallpaper process or read/decode an image.
@@ -146,8 +149,11 @@ entries; bump the processing-version string when changing preparation semantics.
 ## Validation, limitations and recovery
 
 `nix flake check --show-trace` runs Python policy/image-cache tests, generated
-Lua syntax checks, and scheduling regression tests. The system build compiles
-the plugin against the pinned compositor. Disk-cache tests include
+Lua syntax checks, and scheduling regression tests that load the same policy
+module as the compositor. A separate check loads the complete generated Lua
+against an in-memory compositor interface to verify helper, interval, plugin and
+animation wiring without starting the desktop or preparation process.
+The system build compiles the plugin against the pinned compositor. Disk-cache tests include
 pixel-identical EXIF-oriented output, reuse across sessions without original
 decoding, source and size invalidation, LRU budgeting, corrupt/unavailable
 caches, interrupted copies, symlink preservation and concurrent sessions.

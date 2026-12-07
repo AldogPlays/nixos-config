@@ -292,7 +292,9 @@
               luac -p ${
                 inputs.self.nixosConfigurations.nixos.config.home-manager.users.jeffreyc.xdg.configFile."hypr/hyprland.lua".source
               }
-              lua tests/test_workspace_wallpapers.lua ${
+              luac -p ${./dotfiles/hypr/wallpaper-policy.lua}
+              lua tests/test_workspace_wallpapers.lua ${./dotfiles/hypr/wallpaper-policy.lua}
+              lua tests/test_wallpaper_wiring.lua ${
                 inputs.self.nixosConfigurations.nixos.config.home-manager.users.jeffreyc.xdg.configFile."hypr/hyprland.lua".source
               }
               lua tests/test_waybar_visibility.lua ${./dotfiles/hypr/waybar-policy.lua}

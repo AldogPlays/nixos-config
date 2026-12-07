@@ -1,10 +1,7 @@
--- Exercise the real generated Lua scheduling policy without touching the desktop.
-local input = assert(io.open(arg[1], "r"))
-local config = input:read("*a")
-input:close()
-local policy = assert(config:match("(%-%- One renderer.-)\nhl%.curve"))
+-- Exercise the scheduling module directly at the native compositor interface.
 local commands, timers, events = {}, {}, {}
-os.time = function() return 9000 end
+local now = 9000
+os.time = function() return now end
 hl = {
     on = function(name, callback) events[name] = callback end,
     timer = function(callback, options)
@@ -21,9 +18,10 @@ local function flush()
         else timers[#timers + 1] = timer end
     end
 end
-assert(load(policy))()
+dofile(arg[1])("prepare-wallpapers", 15 * 60)
 flush()
 assert(#commands == 1, "startup must prepare assignments")
+assert(commands[1] == "prepare-wallpapers", "dispatch the configured helper")
 assert(#timers == 1 and timers[1].timeout == 900100, "quarter-hour boundary required")
 for _ = 1, 3 do
     for number = 1, 10 do events["workspace.active"]({ id = number }) end
@@ -35,11 +33,21 @@ events["workspace.active"]({ id = 42 })
 events["workspace.active"]({ id = 42 })
 flush()
 assert(#commands == 2, "new extra workspace must reconcile once; special IDs must not")
-events["config.reloaded"]()
-events["monitor.layout_changed"]()
+for _, event in ipairs({
+    "workspace.move_to_monitor", "monitor.added", "monitor.removed",
+    "monitor.layout_changed", "config.reloaded",
+}) do events[event]() end
 flush()
 assert(#commands == 3, "reload/output changes must coalesce")
-assert(config:find('hl.plugin.load("', 1, true), "plugin must load declaratively")
-assert(not config:find("/awww", 1, true), "no second wallpaper renderer")
-assert(config:find('bezier = "workspaceSmooth"', 1, true), "workspace animation must remain enabled")
-print("PASS: startup, process-free switching, extra IDs, coalescing, timer and plugin configuration")
+local rotation = assert(timers[1])
+timers = {}
+now = 9917 -- A delayed timer must still align its next rotation to 03:00 UTC.
+rotation.callback()
+flush()
+assert(#commands == 4, "rotation must prepare new assignments")
+assert(#timers == 1 and timers[1].timeout == 883100, "rearm at the next quarter-hour")
+events["workspace.active"]({ id = 42 })
+events["workspace.active"](nil)
+flush()
+assert(#commands == 4, "rotation must retain known workspace IDs")
+print("PASS: startup, process-free switching, extra IDs, coalescing and aligned rotation")

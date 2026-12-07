@@ -700,8 +700,11 @@ Ark follows the shared Qt/KDE theme and starts on demand, without a new daemon.
 
 I use hyprmosaic as the sole wallpaper renderer. Its wallpaper-only backport
 tracks native workspace motion; interrupted slides preserve their visible image
-positions without changing window animations. Native Lua events start a short-lived
+positions without changing window animations. `dotfiles/hypr/wallpaper-policy.lua`
+owns native event coalescing and aligned rotation, starting a short-lived
 preparation helper; ordinary workspace switches do not launch a wallpaper process.
+The compositor loads that module once with the generated helper path and interval,
+and scheduling tests load it directly.
 I keep image originals, assignments, and caches outside Git and the Nix store.
 My [wallpaper guide](wallpapers.md) covers the rendering model, cache/memory limits,
 regression checks, diagnostics, and recovery.
