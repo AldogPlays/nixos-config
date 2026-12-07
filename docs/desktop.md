@@ -177,21 +177,6 @@ preserves writable Android/game exports while hiding Aurora Store and the
 recovery Instagram entry and adding descriptions to Instagram and the existing
 EA App shortcut. No launcher service is added.
 
-### Syncthing
-
-I use Syncthing Tray in Waybar's existing app tray; Meta+Shift+T reveals it.
-Home Manager's `services.syncthing` in `home/jeffreyc/programs.nix` starts
-`syncthing.service` as my user and `syncthingtray.service` with the graphical
-session. The minimal tray package uses my existing Qt theme and opens the full
-web interface in LibreWolf rather than bundling a browser or Plasma integration.
-
-On first launch, I connect the tray's setup wizard to the local Syncthing service.
-I manage device pairing and shared folders through the tray or
-<http://127.0.0.1:8384>. The web interface stays local; no firewall ports are added.
-Syncthing's keys, database and folder/device settings stay writable under
-`~/.local/state/syncthing`; tray preferences live in `~/.config/syncthingtray.ini`.
-These contain machine-specific state and stay outside Git and the Nix store.
-
 ### Discord with Vesktop
 
 I open **Vesktop (Discord chat)** from Rofi or run `vesktop`. Rofi launches it

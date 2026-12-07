@@ -72,15 +72,6 @@ I use TigerVNC from pinned stable nixpkgs for remote VNC connections.
 from the app menu or run `vncviewer`; no VNC server service or firewall opening is
 configured. Connection details and saved preferences remain user-managed.
 
-Syncthing and the minimal Syncthing Tray client use Home Manager's existing
-`services.syncthing` module in `home/jeffreyc/programs.nix`. The engine runs as my
-user through `syncthing.service`; `syncthingtray.service` starts with the graphical
-session and waits for Waybar's existing tray. The minimal package omits embedded
-webview and Plasma/Dolphin plugins, reusing the desktop's Qt theme and browser.
-The web interface binds to loopback and no firewall ports are opened. Device
-pairing, shared folders, keys and tray preferences remain writable user state;
-see the [desktop guide](desktop.md#syncthing) for first-launch setup and paths.
-
 Joplin Desktop is declared in `home/jeffreyc/packages.nix` from the pinned unstable
 input for a version newer than 3.7.0; stable nixpkgs supplies 3.5.13.
 It launches with Meta+J, from the app menu or `joplin-desktop`; no autostart service or sync
