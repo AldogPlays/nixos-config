@@ -53,6 +53,8 @@ hl.config({
         },
     },
     animations = { enabled = true },
+    -- Let eligible fullscreen apps scan out directly to reduce compositor delay.
+    render = { direct_scanout = 1 },
     dwindle = { preserve_split = true },
     cursor = { inactive_timeout = 5 },
     input = {
@@ -118,6 +120,16 @@ hl.window_rule({
     name = "float-system-controls",
     match = { class = "^(@CONTROL_CLASSES@|theme-switch)$" },
     float = true,
+})
+
+-- Moonlight creates a separate, host-titled window for the active stream.
+hl.window_rule({
+    name = "moonlight-stream-fullscreen",
+    match = {
+        class = "^com[.]moonlight_stream[.]Moonlight$",
+        title = "^.+ - Moonlight$",
+    },
+    fullscreen = true,
 })
 
 -- Firefox-family PiP has a dedicated title; ordinary browser tabs are unaffected.

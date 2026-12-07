@@ -173,6 +173,17 @@ Windows host I also enabled Apollo's AMD HRD enforcement; this repository does
 not manage that host setting. The workarounds are a usable baseline, not a
 confirmed root-cause fix.
 
+Hyprland enables direct scanout for eligible fullscreen applications through
+`dotfiles/hypr/hyprland.lua` to reduce compositor delay during game streaming.
+This is shared desktop configuration and adds no package or service. Actual
+scanout depends on the surface, display and any overlays. On 2026-12-07, a live
+1440p fullscreen Moonlight session engaged direct scanout on the P2510S. I have
+not measured its effect on input-to-display latency.
+The same Lua configuration matches Moonlight's application class and
+`<host> - Moonlight` stream title to open gaming sessions fullscreen. The main
+Moonlight window and settings keep their normal behavior; Alt+Enter can still
+toggle a stream out of fullscreen.
+
 The kernel selection is `pkgs.linuxPackages_latest` from the stable input. Recent
 hardware support is a consideration when reviewing that choice, but a specific
 requirement for this kernel has not been established.

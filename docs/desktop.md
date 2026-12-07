@@ -470,6 +470,14 @@ to the shared background, text, accent and font settings, including light/dark
 appearance and readable toolbar icons. Reopen Moonlight after a theme rebuild.
 Streamed video and game artwork retain their original colors.
 
+Hyprland enables direct scanout in `dotfiles/hypr/hyprland.lua` so eligible
+fullscreen applications, including Moonlight, can bypass compositor rendering.
+It engages when the fullscreen surface and display support it; other windows or
+overlays can prevent it. This adds no package or background service.
+The same configuration opens Moonlight's host-titled streaming windows in
+fullscreen; its menus and settings keep their normal window behavior. Alt+Enter
+still toggles fullscreen during a stream.
+
 Home Manager creates and registers `Desktop`, `Documents`, `Downloads`, `Music`,
 `Pictures`, `Public`, `Templates`, `Videos`, and `Projects`, plus writable
 `Pictures/Screenshots` and `Pictures/Wallpapers` subfolders. The screenshot helper
