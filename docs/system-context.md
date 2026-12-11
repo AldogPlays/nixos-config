@@ -73,7 +73,7 @@ from the app menu or run `vncviewer`; no VNC server service or firewall opening 
 configured. Connection details and saved preferences remain user-managed.
 
 Joplin Desktop is declared in `home/jeffreyc/packages.nix` from the pinned unstable
-input for a version newer than 3.7.0; stable nixpkgs supplies 3.5.13.
+input so it can advance independently of the OS base.
 It launches with Meta+J, from the app menu or `joplin-desktop`; no autostart service or sync
 account is configured. Notes and application preferences remain user-managed.
 
@@ -129,11 +129,6 @@ Steam; separate Wine, custom Proton builds, overlays and tuning utilities are
 not part of this minimal setup. Steam-specific firewall openings stay disabled.
 Portable bootstrap treats captured 32-bit graphics support as a default so
 Steam's required support takes precedence even on a previously 64-bit-only host.
-
-Lutris is declared in `home/jeffreyc/packages.nix` using the pinned nixpkgs FHS
-runtime package. It launches on demand from Rofi or `lutris`, without a new
-background service. Game installations, downloaded runners and account sign-ins
-remain user-managed; the existing Steam module supplies host 32-bit graphics.
 
 Modrinth App is declared in `home/jeffreyc/packages.nix` from pinned nixpkgs,
 including its Java runtimes and game libraries. Launch it from Rofi or run
@@ -377,13 +372,15 @@ the active local user device access. Keyboard profiles remain user-managed.
 
 My desk has an upside-down Acer KG251Q centered above the P2510S, with the
 laptop on the lower display's left. `hosts/nixos/monitors.lua` matches EDID
-descriptions; it is not used by portable bootstrap hosts. Both external screens
-use 120 Hz (119.98 Hz on the Acer), with the laptop at its preferred mode, all
-at 1.0 scaling. A short simultaneous dual-120 Hz hardware trial succeeded, but I
+descriptions; it is not used by portable bootstrap hosts. The P2510S uses 240 Hz
+and the Acer uses 119.98 Hz, with the laptop at its preferred mode, all at 1.0
+scaling. An earlier simultaneous dual-120 Hz hardware trial succeeded, but I
 still noticed latency on the upper display; refresh rate alone does not explain
-that symptom. The reference dock identifies as a ThinkPad Universal USB-C Smart
-Dock (40B2). The local `packages/hyprland-full-edges/` plugin supplies
-proportional cursor crossing along entire shared edges. It hooks relative
+that symptom. On 2026-12-11, Hyprland reported 240.002 Hz on the P2510S and
+119.982 Hz on the Acer; AMD debugfs reported active DSC on both external streams
+and no DSC on the laptop panel. The reference dock identifies as a ThinkPad
+Universal USB-C Smart Dock (40B2). The local `packages/hyprland-full-edges/` plugin
+supplies proportional cursor crossing along entire shared edges. It hooks relative
 pointer motion against the pinned compositor ABI, without a service or
 input-device access; constraints, locking and absolute input bypass it.
 
@@ -618,7 +615,7 @@ The application menu uses declarative desktop-entry overrides in
 Upstream MIME associations, actions and launch arguments are preserved. Rofi's
 own overrides are also linked into my user application directory, ahead of the
 original entries that its wrapper prepends to `XDG_DATA_DIRS`. The writable
-Android/game exports are updated by the same module's `launcher-policy` command
+Android exports are updated by the same module's `launcher-policy` command
 at Home Manager activation or on demand, preserving first-edit backups; Waydroid
 preserves its custom visibility and description fields on refresh. **Theme
 Selector** launches the existing `theme-menu` command, shared with Meta+Ctrl+T,

@@ -95,8 +95,8 @@ center; its empty state is a muted text label without the oversized fallback ico
 
 My desk layout is in `hosts/nixos/monitors.lua`. The Acer KG251Q is rotated 180°
 and centered above the P2510S; the laptop stays on to the left, centered
-vertically against the P2510S. Both external screens use 120 Hz (119.98 Hz on
-the Acer); the laptop retains its preferred mode. All use 1.0 scaling. EDID
+vertically against the P2510S. The P2510S uses 240 Hz and the Acer uses 119.98 Hz;
+the laptop retains its preferred mode. All use 1.0 scaling. EDID
 descriptions identify the displays when dock connectors change. Portable
 bootstrap hosts use automatic placement instead of this desk layout; my host
 supplies it through its Home Manager module argument.
@@ -104,7 +104,7 @@ supplies it through its Home Manager module argument.
 | Screen | Logical position | Resolution | Rotation |
 | --- | --- | --- | --- |
 | Laptop | −1920, 120 | 1920×1200 | Normal |
-| P2510S, lower | 0, 0 | 2560×1440 at 120 Hz | Normal |
+| P2510S, lower | 0, 0 | 2560×1440 at 240 Hz | Normal |
 | Acer KG251Q, upper | 320, −1080 | 1920×1080 at 119.98 Hz | 180° |
 
 The local [full-edge cursor plugin](../packages/hyprland-full-edges/README.md)
@@ -461,11 +461,6 @@ supplies the runtime, 32-bit graphics/audio support and controller permissions.
 Steam downloads Valve's Proton when needed for Windows games; compatibility can
 be selected per game under **Properties → Compatibility**. No extra gaming
 overlay, tuning daemon or Steam-specific firewall opening is configured.
-
-Lutris is declared in `home/jeffreyc/packages.nix` from pinned nixpkgs,
-including its NixOS-compatible game runtime. I launch **Lutris** from Rofi or
-run `lutris`. It starts on demand; game installations, downloaded runners and
-account sign-ins remain user-managed.
 
 I launch **Moonlight (Game streaming)** from Rofi (Meta+A) or run `moonlight`.
 The client is declared in `home/jeffreyc/packages.nix` and starts on demand;

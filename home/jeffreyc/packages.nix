@@ -155,7 +155,6 @@ in
       kdePackages.kdegraphics-thumbnailers
       kdePackages.ffmpegthumbs
       pkgsUnstable.joplin-desktop
-      lutris
       moonlight
       tigervnc
       modrinth-app

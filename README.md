@@ -17,7 +17,7 @@ defaults reflect my hardware and preferences.
 | Appearance | Monochrome and Catppuccin Latte, with shared colors, fonts, and spacing |
 | Workspaces | Ten desktops shared across my screens, with sliding workspace wallpapers |
 | Everyday apps | LibreWolf, Dolphin, Joplin, ONLYOFFICE, darktable, and themed Vesktop |
-| Gaming | Steam, Lutris, Modrinth, and Moonlight |
+| Gaming | Steam, Modrinth, and Moonlight |
 | Android | On-demand Waydroid, Aurora Store, and shared photo folders |
 | Laptop policies | Automatic power profiles, battery conservation, and memory-pressure safeguards |
 

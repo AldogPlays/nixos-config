@@ -83,12 +83,12 @@ class LauncherPolicyTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("LAUNCHER_POLICY"), "packaged policy tested by flake check")
 class PackagedLauncherTests(unittest.TestCase):
-    def test_android_and_lutris_exports_share_the_declared_policy(self):
+    def test_android_exports_share_the_declared_policy(self):
         with tempfile.TemporaryDirectory() as raw:
             directory = Path(raw)
             for name in [
                 "waydroid.com.instagram.android", "waydroid.com.aurora.store",
-                "waydroid.com.instagram.android.piko", "net.lutris.ea-app-1",
+                "waydroid.com.instagram.android.piko",
             ]:
                 (directory / (name + ".desktop")).write_text(
                     "[Desktop Entry]\nType=Application\nName=App\nExec=app %U\n"
@@ -98,7 +98,6 @@ class PackagedLauncherTests(unittest.TestCase):
                 ("waydroid.com.instagram.android", "NoDisplay", "true", ".before-instagram-policy"),
                 ("waydroid.com.aurora.store", "NoDisplay", "true", ".before-launcher-policy"),
                 ("waydroid.com.instagram.android.piko", "GenericName", "Messages and photos", ".before-launcher-policy"),
-                ("net.lutris.ea-app-1", "GenericName", "EA games", ".before-launcher-policy"),
             ]:
                 with self.subTest(entry=name):
                     entry = directory / (name + ".desktop")

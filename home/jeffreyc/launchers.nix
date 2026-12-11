@@ -39,7 +39,6 @@ let
         describe ${pkgsUnstable.chatgpt} chatgpt 'AI assistant'
         ${lib.optionalString packetTracerEnable "describe ${pkgs.cisco-packet-tracer_9} cisco-packet-tracer-9 'Network simulator'"}
         describe ${config.programs.librewolf.finalPackage} librewolf 'Web browser'
-        describe ${pkgs.lutris} net.lutris.Lutris 'Game launcher'
         describe ${moonlight} com.moonlight_stream.Moonlight 'Game streaming'
         describe ${pkgs.kdePackages.dolphin} org.kde.dolphin 'Files'
         describe ${pkgs.steam} steam 'Steam games'
@@ -73,10 +72,6 @@ let
       };
       "waydroid.com.instagram.android.piko.desktop" = {
         settings.GenericName = "Messages and photos";
-        backupSuffix = ".before-launcher-policy";
-      };
-      "net.lutris.ea-app-1.desktop" = {
-        settings.GenericName = "EA games";
         backupSuffix = ".before-launcher-policy";
       };
     }
