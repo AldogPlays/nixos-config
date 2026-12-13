@@ -96,7 +96,25 @@ assert(layers[1].layer == 0 and layers[2].layer == 0 and layers[3].layer == 0)
 layers[#layers + 1] = {namespace="rofi", mapped=true, monitor=monitors[1], layer=2}
 events["layer.opened"](layers[#layers])
 flush()
-assert(layers[1].layer == 0, "Rofi alone does not reveal an empty screen's bar")
+assert(layers[1].layer == 2 and layers[2].layer == 0 and layers[3].layer == 0,
+    "Rofi reveals only its own empty screen's bar")
+local launcher = layers[#layers]
+launcher.mapped = false
+events["layer.closed"](launcher)
+flush()
+assert(layers[1].layer == 0, "closing Rofi restores an empty screen's hidden bar")
+laptop.mapped = true
+events["window.open"](laptop)
+flush()
+local beforeLauncher = #commands
+launcher.mapped = true
+events["layer.opened"](launcher)
+flush()
+launcher.mapped = false
+events["layer.closed"](launcher)
+flush()
+assert(layers[1].layer == 2 and #commands == beforeLauncher,
+    "opening and closing Rofi leaves an already visible bar alone")
 -- Monitor removal can leave a closing layer surface alive for one more frame.
 local laptopMonitor = monitors[1]
 monitors = {laptopMonitor}

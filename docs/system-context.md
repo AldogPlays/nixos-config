@@ -41,8 +41,9 @@ backs up and activates it. It targets other x86-64 PCs too, preserving their own
 user, disk/encryption, initrd, bootloader and graphics selections. Shared hardware
 services now live in `modules/nixos/hardware.nix`; CPU/disk details stay in host
 modules. The original Lenovo target retains its settings. Generated hosts pin a
-project source snapshot and rebuild through `/etc/nixos`; rerun bootstrap from a
-new project revision to update that snapshot. See the [installation guide](installation.md)
+project source snapshot and rebuild through `/etc/nixos`; `nixos-config-update`
+previews or applies GitHub `main` while preserving the generated host files.
+See the [installation guide](installation.md)
 for authentication, supported layouts and the remaining deployment test, and
 [maintenance](maintenance.md) for recovery.
 
@@ -746,7 +747,8 @@ leaving a readable, muted “No notifications” label.
   notification fills inside that frame; interior fills remain square. Each Waybar is
   visible only when its own monitor has a mapped, non-hidden window on a visible
   workspace, including floating/PiP and pinned windows. A manual tray pin reveals
-  the focused monitor's bar; Rofi alone does not reveal an empty screen's bar.
+  the focused monitor's bar. A mapped Rofi layer also reveals its own monitor's
+  bar until it closes; existing windows and tray pins still determine visibility.
   `dotfiles/hypr/waybar-policy.lua` owns tray pinning, visibility and scheduling;
   the compositor loads it once and binds its `toggleTray` action.
   Native Lua window/workspace/layer events write an atomic per-output runtime
@@ -788,7 +790,10 @@ leaving a readable, muted “No notifications” label.
   opaque. I keep thin borders, compact spacing, and no window shadows.
 - I keep explicitly modal windows and recognized Firefox-family PiP opaque.
   PiP matching uses the known class and exact English title, with initial sizing
-  applied once so manual resizing remains available. I do not treat every
+  applied once so manual resizing remains available. A non-consuming left-button
+  binding in the same Lua file starts native dragging only inside a focused,
+  floating browser PiP. Clicks still reach its player controls; dragging a control
+  also moves the window. Other windows retain Meta+drag. I do not treat every
   floating window or extension window as a modal dialog.
 - I share font family and point size across the native adapters; CSS uses `pt`.
   Media, server artwork, web content, and application-specific overrides retain
@@ -806,6 +811,14 @@ leaving a readable, muted “No notifications” label.
 
 - Validation runs locally; no GitHub Actions workflow is configured. Repository
   visibility and remote settings are managed separately from the system configuration.
+- Configuration updates are manual. `packages/config-update.nix` supplies the
+  on-demand `nixos-config-update` command through Home Manager; it adds no service
+  or timer. GitHub `main` supplies the candidate, with dependencies kept at that
+  revision's lock file. A checkout must be clean and able to fast-forward, and
+  checks plus a full build precede publication and activation. Generated hosts
+  retain their hardware, JSON preferences and custom modules through the existing
+  bootstrap backup/exchange mechanism. The [maintenance guide](maintenance.md)
+  covers preview, apply and recovery.
 
 ## Repository map
 

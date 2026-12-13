@@ -131,7 +131,10 @@ def privileged(*arguments):
     run([*prefix, *map(str, arguments)])
 
 
-def install(stage, destination, host):
+def install(
+    stage, destination, host, *, clear_boot_timeout=True,
+    check_unchanged=None, activation_reference=None,
+):
     # Recheck after building: a different installation must not be overwritten.
     check_destination(destination)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
@@ -151,6 +154,8 @@ def install(stage, destination, host):
                 backup / name,
             )
         check_destination(destination)
+        if check_unchanged is not None:
+            check_unchanged()
         privileged(
             shutil.which("mv"),
             "--exchange",
@@ -160,7 +165,7 @@ def install(stage, destination, host):
             backup,
             destination,
         )
-    except (subprocess.CalledProcessError, OSError, KeyboardInterrupt):
+    except (subprocess.CalledProcessError, OSError, ValueError, KeyboardInterrupt):
         print(
             f"Configuration preparation/publication stopped; no activation was attempted. "
             f"Inspect {destination} and {backup} before retrying. "
@@ -174,7 +179,7 @@ def install(stage, destination, host):
             shutil.which("nixos-rebuild"),
             "switch",
             "--flake",
-            str(destination) + "#nixos",
+            activation_reference or str(destination) + "#nixos",
         )
     except subprocess.CalledProcessError:
         print(
@@ -183,7 +188,8 @@ def install(stage, destination, host):
         )
         raise
     if (
-        host["bootLoader"]["systemd-boot"]["enable"]
+        clear_boot_timeout
+        and host["bootLoader"]["systemd-boot"]["enable"]
         and host["bootLoader"]["efi"]["canTouchEfiVariables"]
     ):
         try:

@@ -25,8 +25,10 @@ the native `setVisible` method. Missing or invalid states leave visibility alone
 the regular SIGUSR2 reload behavior is preserved. The
 `dotfiles/hypr/waybar-policy.lua` module owns tray pin state, event coalescing and
 pending signals. Its `toggleTray` action is used directly by the compositor
-binding. The policy writes this manifest from visible windows per monitor, including floating and pinned
-windows, then signals the existing service. No listener daemon or polling is added.
+binding. The policy writes this manifest from visible windows per monitor,
+including floating and pinned windows, and mapped Rofi layers on that monitor.
+Closing Rofi restores the usual window/tray policy. It then signals the existing
+service. No listener daemon or polling is added.
 
 `workspace-groups.patch` adds opt-in `hide-empty-groups` and
 `workspace-group-size` settings to the native Hyprland workspace module. A group

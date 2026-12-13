@@ -148,10 +148,13 @@ hl.window_rule({
 -- Floating rules run at map time. Cover a delayed PiP title and existing PiP
 -- windows on reload with native events, without polling or an extra service.
 local sizedPipWindows = {}
-local function floatBrowserPip(window)
-    if not window or not window.mapped or window.title ~= "Picture-in-Picture" then return end
+local function isBrowserPip(window)
+    if not window or not window.mapped or window.title ~= "Picture-in-Picture" then return false end
     local class = string.lower(window.class or "")
-    if class == "librewolf" or class == "firefox" or class == "org.mozilla.firefox" then
+    return class == "librewolf" or class == "firefox" or class == "org.mozilla.firefox"
+end
+local function floatBrowserPip(window)
+    if isBrowserPip(window) then
         if not window.floating then
             hl.dispatch(hl.dsp.window.float({ action = "enable", window = window }))
         end
@@ -262,6 +265,24 @@ hl.bind(mainMod .. " + mouse_down", function() workspaceGroups.step(1) end)
 hl.bind(mainMod .. " + mouse_up", function() workspaceGroups.step(-1) end)
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- Pass ordinary clicks to the player while allowing a plain left-button drag.
+-- Check cursor bounds as the focused PiP can remain active over a gap or bar.
+local pipDragActive = false
+hl.bind("mouse:272", function()
+    if pipDragActive then
+        pipDragActive = false
+        -- Hyprland has already ended the drag, but suppresses this release.
+        -- Forward it to complete the player's non-consuming button press.
+        return hl.dispatch(hl.dsp.send_key_state({ mods = "", key = "mouse:272", state = "up" }))
+    end
+    local window, cursor = hl.get_active_window(), hl.get_cursor_pos()
+    if not isBrowserPip(window) or not window.floating or window.hidden then return end
+    local at, size = window.at, window.size
+    if cursor.x < at.x or cursor.y < at.y or cursor.x >= at.x + size.x or cursor.y >= at.y + size.y then return end
+    pipDragActive = true
+    return hl.dispatch(hl.dsp.window.drag())
+end, { non_consuming = true, description = "Drag floating browser PiP without Meta" })
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("desktop-feedback volume-up"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("desktop-feedback volume-down"), { locked = true, repeating = true })

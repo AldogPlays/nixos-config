@@ -65,6 +65,12 @@ laptop.** My [maintenance guide](docs/maintenance.md) covers updates,
 activation, and recovery. My wallpapers, application data, account logins, and
 private keys stay outside Git.
 
+I preview changes from GitHub `main` with `nixos-config-update`, then apply them
+with `nixos-config-update --apply`. Updates check and build a separate snapshot
+first, preserve local work, and stop if my checkout cannot fast-forward. Generated
+hosts use the same command with their own configuration and hardware. See
+[safe configuration updates](docs/maintenance.md#update-configuration-from-github).
+
 ## Setting up another machine
 
 I keep a bootstrap command for reproducing the shared setup on an existing

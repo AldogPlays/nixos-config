@@ -6,6 +6,7 @@
   pkgsUnstable,
   desktopTheme,
   packetTracerEnable,
+  themeConfiguration,
   moonlightStreamingWorkaround,
   ...
 }:
@@ -177,6 +178,9 @@ in
       desktopFeedback
 
       # Command-line workflow
+      (callPackage ../../packages/config-update.nix {
+        configurationDirectory = themeConfiguration.directory;
+      })
       dnsutils # dig and nslookup for DNS diagnostics
       fd
       jq

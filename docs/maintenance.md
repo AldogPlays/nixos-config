@@ -44,9 +44,54 @@ needed. Review service changes before switching. Activation is not a reboot, but
 changed services can restart. Do not restart the display manager or compositor
 just to preview styling in a working session.
 
-The generated host's project source is pinned. Rerun bootstrap from an updated
-project revision to adopt upstream project changes; see
+The generated host's project source is pinned. Use `nixos-config-update` to adopt
+upstream project changes; see
 [updating a generated host](installation.md#updating-a-generated-host).
+
+## Update configuration from GitHub
+
+GitHub `AldogPlays/nixos-config` on `main` is my source of configuration updates.
+Updates are manual. I preview the latest committed configuration with:
+
+```bash
+nixos-config-update
+```
+
+The command fetches GitHub `main`, checks its pinned configuration and builds the
+complete generation in a separate temporary snapshot. It leaves my checkout's
+files, branch and running system unchanged. Fetching and building still download
+Git objects and Nix store paths. After reviewing the revision and changes, I apply:
+
+```bash
+nixos-config-update --apply
+```
+
+The installed command defaults to this machine's configured source directory.
+From a checkout I can also use `nix run .#update`; for a generated host I pass
+`nix run github:AldogPlays/nixos-config#update -- --directory /etc/nixos`.
+Both forms accept `--apply`. I use the checked-in host only on my Lenovo.
+
+A Git checkout must be clean, on `main`, and an ancestor of GitHub `main`.
+Uncommitted files, unpublished commits and divergence stop the update. I review
+and commit/push intended local changes first, or preserve them separately and
+reconcile them myself. The helper never stashes, resets, rebases or force-pulls.
+It keeps the previous source commit under `refs/nixos-config/updates/COMMIT`,
+checks that the checkout has not changed during the build, then fast-forwards
+and activates the validated snapshot. The selected upstream `flake.lock` is
+used without upgrading its dependencies independently.
+
+On a bootstrap-generated host, the helper preserves `project-host.json`, the host
+and hardware modules, and custom files. Only the project-source URL and its lock
+are updated. It builds before using bootstrap's complete `/etc/nixos` backup and
+atomic directory exchange. Symlinked managed host files stop the update. An edit
+detected during validation also stops publication.
+
+If validation fails, the existing configuration is left in place. If activation
+fails after publication, the new source remains selected and the helper stops;
+services may have partly changed. I use the retained source or generated-host
+backup to recover the configuration and a previous NixOS generation to recover
+the system. Configuration backups and generations do not restore personal data.
+No update timer, reboot, logout or compositor restart is added.
 
 ## Update inputs
 

@@ -132,6 +132,11 @@
         };
 
       apps.${system} = {
+        update = {
+          type = "app";
+          meta.description = "Preview or apply configuration updates from GitHub without discarding local work";
+          program = nixpkgs.lib.getExe (pkgs.callPackage ./packages/config-update.nix { });
+        };
         bootstrap = {
           type = "app";
           meta.description = "Preview or adopt an installed x86-64 NixOS system";
@@ -151,6 +156,21 @@
       };
 
       checks.${system} = {
+        config-update =
+          pkgs.runCommand "config-update-checks"
+            {
+              nativeBuildInputs = [
+                pkgs.python3
+                pkgs.git
+              ];
+            }
+            ''
+              export PYTHONDONTWRITEBYTECODE=1
+              cp -r ${./scripts} scripts
+              cp -r ${./tests} tests
+              python3 -m unittest discover -s tests -p test_config_update.py -v
+              touch "$out"
+            '';
         audio-fallback = pkgs.runCommand "audio-fallback-checks" { nativeBuildInputs = [ pkgs.lua ]; } ''
           lua ${./tests/test_audio_fallback.lua} ${pkgs.wireplumber}/share/wireplumber/scripts
           touch "$out"

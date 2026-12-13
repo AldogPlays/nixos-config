@@ -60,7 +60,8 @@ reserves space above tiled windows rather than covering them.
 Each screen's bar appears when that screen has a visible window, including a
 floating window, PiP, pinned window or window in its open special workspace.
 It hides when the screen is empty, independently of mouse focus and the other
-screens. Rofi alone does not reveal an empty screen's bar. Meta+Shift+T can
+screens. Rofi also reveals its own screen's bar while the launcher is open;
+closing it restores normal window-based visibility. Meta+Shift+T can
 temporarily reveal the focused screen's bar with the tray pinned open.
 Native Hyprland Lua events write an atomic per-output visibility manifest in
 `$XDG_RUNTIME_DIR` and signal the existing Waybar process. The local Waybar
@@ -513,7 +514,10 @@ fullscreen is fully opaque. Rofi's backplate uses `material.opacity` (90%).
 Explicitly marked modal dialogs and recognized LibreWolf/Firefox picture-in-picture
 windows stay fully opaque; recognized PiP windows float at a compact initial size,
 without forcing position or pin state. Manual resizing remains available; a
-config reload reapplies the default once. PiP matching uses the browser class and
+config reload reapplies the default once. I can left-click and drag a floating
+PiP window without Meta. Ordinary clicks still reach the player; dragging a
+player control can also move the window. Meta+left-drag remains available for
+other windows. PiP matching uses the browser class and
 exact English `Picture-in-Picture` title; other apps/localizations may need
 additional verified identifiers. Unmarked dialogs cannot be identified
 generically by this rule.

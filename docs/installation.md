@@ -132,10 +132,19 @@ Generated hosts pin the exact project source in the Nix store. The
 `/etc/nixos-project-source` link keeps that snapshot reachable through the system
 closure, including when the source repository requires authentication.
 
-The generated `rebuild` alias uses `/etc/nixos#nixos`. Rerun bootstrap from a newer
-project revision to adopt later project changes; ordinary rebuilds keep the
-previously selected source. Reruns recognize the generated host and back up its
-current configuration again.
+The generated `rebuild` alias uses `/etc/nixos#nixos`. I preview later GitHub
+`main` configuration with `nixos-config-update` and apply it with
+`nixos-config-update --apply`. The installed command selects `/etc/nixos` on a
+generated host. Ordinary rebuilds keep the previously selected source. The update
+preserves the host JSON, hardware, host module and custom files, validates and
+builds the candidate, then backs up and atomically publishes the new configuration.
+See [safe updates](maintenance.md#update-configuration-from-github) for checkout
+rules, explicit directory selection and recovery.
+
+For a generated host that predates this command, I use
+`nix run github:AldogPlays/nixos-config#update -- --directory /etc/nixos`, adding
+`--apply` after reviewing the preview. Bootstrap reruns remain available for
+deliberate regeneration of the host from the original configuration.
 
 The theme menu stores generated-host preferences as `themeSelection` in
 `/etc/nixos/project-host.json`. Bootstrap reruns preserve those preferences;
