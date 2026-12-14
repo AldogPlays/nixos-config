@@ -364,6 +364,24 @@ does not establish a usable streaming bitrate.
 
 ## Desktop components
 
+LibreWolf windows stay fully opaque while any LibreWolf instance reports media
+playing over MPRIS, including audio-only playback. Pausing, stopping or closing
+the last playing instance restores the normal focus-dependent opacity. One small
+native `librewolf-media-opacity.service` starts with the existing graphical
+session target and listens for events without polling. It uses the already
+installed playerctl/GLib libraries and toggles a LibreWolf-only Hyprland rule;
+it does not add a browser extension or a Python runtime. See the
+[helper guide](../packages/librewolf-media-opacity/README.md) for ownership,
+cleanup, reload handling and verification.
+
+On 2026-12-13, live playback tests confirmed inactive LibreWolf opacity at 1.0
+while playing and 0.95 when paused, with other applications unchanged. Reloading
+Hyprland preserved the playback exception; stopping the helper restored normal
+opacity. After restart, the process used approximately 1.0 MiB proportional
+resident memory (6.3 MiB total resident, mostly shared libraries), 0.8 MiB private
+memory and no swap. A subsequent 53-second sample used about 19 ms of CPU time
+(0.04% of one CPU). These are observed values, not fixed resource limits.
+
 I use Wootility to configure Wooting keyboards. `home/jeffreyc/packages.nix`
 installs version 5.4.2 from the pinned unstable input because stable's 5.3.1
 download returns HTTP 403. `modules/nixos/hyprland.nix` supplies the keyboard

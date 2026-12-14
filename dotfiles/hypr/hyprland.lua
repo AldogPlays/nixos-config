@@ -99,6 +99,15 @@ hl.window_rule({
     opacity = "@FOCUSED_OPACITY@ override @UNFOCUSED_OPACITY@ override 1.0 override",
 })
 
+-- One session helper toggles this rule from LibreWolf's media playback events.
+-- Keep the handle global so the helper can reach it through Hyprland's Lua IPC.
+librewolfMediaRule = hl.window_rule({
+    name = "opaque-librewolf-media",
+    enabled = false,
+    match = { class = "(?i)^librewolf$" },
+    opacity = "1.0 override 1.0 override 1.0 override",
+})
+
 -- Later exceptions override the generic rule without exempting all floaters.
 hl.window_rule({
     name = "opaque-modal-dialogs",

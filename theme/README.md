@@ -230,6 +230,11 @@ Later exceptions keep explicitly modal windows and recognized Firefox-family
 PiP opaque; recognized PiP also floats with a compact initial size, no forced
 placement/pinning, and manual resizing afterward. A config reload reapplies
 the initial size once; subsequent metadata updates do not reset manual resizing.
+The [LibreWolf media helper](../packages/librewolf-media-opacity/README.md)
+temporarily keeps all LibreWolf windows opaque while any LibreWolf instance
+reports media playing, including audio-only playback. It restores normal opacity
+when playback pauses or stops. This is one event-driven native session service;
+other applications retain their normal opacity rules.
 PiP matching is class-scoped with the exact English title from
 [Mozilla's player localization](https://github.com/mozilla-firefox/firefox/blob/main/toolkit/locales/en-US/toolkit/pictureinpicture/pictureinpicture.ftl).
 Other apps/localizations and unmarked dialogs require verified additional matches;
@@ -253,7 +258,8 @@ disabled; its text and password field are also opaque.
 Frosted surfaces deliberately pick up some tint
 from the blurred content behind them; this is not a claim that displayed pixels
 always equal the canonical palette. No gloss gradients, refraction, distortion,
-shader plugins or new services are used. Geometry stays in the existing modules.
+shader plugins are used. The LibreWolf playback helper is the only additional
+service for window opacity. Geometry stays in the existing modules.
 Some ANSI colors are intentionally faint
 for terminal compatibility, not intended as default body-text colors.
 In Latte, the shared secondary-text and selection roles use `subtext1` and `surface0`:

@@ -66,6 +66,7 @@ let
   wallpaperCacheMiB = 512;
   hyprmosaic = pkgs.callPackage ../../packages/hyprmosaic { };
   fullEdges = pkgs.callPackage ../../packages/hyprland-full-edges { };
+  librewolfMediaOpacity = pkgs.callPackage ../../packages/librewolf-media-opacity { };
   wallpaperPython = pkgs.python3.withPackages (p: [ p.pillow ]);
   themeMenuConfig = pkgs.writeText "theme-menu.json" (
     builtins.toJSON {
@@ -817,6 +818,21 @@ in
   '';
 
   systemd.user.services = {
+    librewolf-media-opacity = {
+      Unit = {
+        Description = "Keep LibreWolf opaque during media playback";
+        PartOf = [ "graphical-session.target" ];
+        After = [ "graphical-session.target" ];
+        ConditionEnvironment = "HYPRLAND_INSTANCE_SIGNATURE";
+      };
+      Service = {
+        ExecStart = "${librewolfMediaOpacity}/bin/librewolf-media-opacity";
+        ExecStopPost = "-${librewolfMediaOpacity}/bin/librewolf-media-opacity --reset";
+        Restart = "on-failure";
+        RestartSec = 2;
+      };
+      Install.WantedBy = [ "graphical-session.target" ];
+    };
     hyprpolkitagent = {
       Unit = {
         Description = "Hyprland PolicyKit authentication agent";

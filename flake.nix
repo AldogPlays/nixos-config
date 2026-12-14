@@ -222,6 +222,7 @@
               touch "$out"
             '';
         full-edges = pkgs.callPackage ./packages/hyprland-full-edges { };
+        librewolf-media-opacity = pkgs.callPackage ./packages/librewolf-media-opacity { };
         launcher-policy =
           let
             home = inputs.self.nixosConfigurations.nixos.config.home-manager.users.jeffreyc;
