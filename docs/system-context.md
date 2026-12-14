@@ -608,6 +608,14 @@ including YouTube's short links and privacy-enhanced embed domain. It takes
 effect when LibreWolf next starts after activation, without an extension or
 additional service. This policy applies only to LibreWolf.
 
+I use Cloudflare's family-filtering DNS over HTTPS in LibreWolf to block domains
+classified as adult content or malware. The same Home Manager policies lock the
+resolver and disable fallback, so public DNS lookups fail if the provider is
+unavailable. `home.arpa` and its subdomains use the system resolver to preserve
+local and VPN homelab access. This browser-only domain filter cannot remove
+individual adult pages from otherwise allowed sites. It starts with LibreWolf
+after activation and a full browser restart, without an extension or new service.
+
 Printing is enabled in the shared NixOS desktop module, including portable hosts.
 CUPS starts through its socket for application print dialogs. Avahi and
 cups-browsed start at boot to discover network printers and expose local queues

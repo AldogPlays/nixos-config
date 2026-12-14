@@ -270,6 +270,24 @@ For Android applications and Dolphin's **Waydroid** sidebar entry, see
 [Waydroid and photo uploads](waydroid.md). Android starts on demand; stop its
 session when finished to release its memory.
 
+### LibreWolf content filtering
+
+I use LibreWolf's package policies in `home/jeffreyc/programs.nix` to block
+Instagram and YouTube and lock DNS over HTTPS to
+[Cloudflare's family resolver](https://developers.cloudflare.com/1.1.1.1/setup/#1111-for-families).
+Cloudflare blocks domains classified as adult content or malware; it cannot
+filter individual pages on otherwise allowed sites. These policies apply only
+to LibreWolf and need no extension or background service.
+
+DNS fallback is disabled: if the secure resolver is unavailable, public lookups
+fail instead of using the network's unfiltered resolver. `home.arpa` and its
+subdomains use the system resolver for local and VPN homelab access.
+
+After activation, fully quit and reopen LibreWolf. Check `about:policies` for
+`DNSOverHTTPS` under Active and no policy errors. Open
+[Cloudflare's adult-category test](https://nudity.testcategory.com/) to confirm
+it is blocked, then check a normal website and a homelab address.
+
 ### LibreWolf memory usage
 
 LibreWolf defaults to unloading inactive tabs when system memory runs low.

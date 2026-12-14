@@ -407,6 +407,14 @@ in
     policies = {
       DefaultDownloadDirectory = config.xdg.userDirs.download;
       PromptForDownloadLocation = false;
+      DNSOverHTTPS = {
+        Enabled = true;
+        Locked = true;
+        Fallback = false;
+        ProviderURL = "https://family.cloudflare-dns.com/dns-query";
+        # Keep homelab names on the system resolver, including the VPN's DNS route.
+        ExcludedDomains = [ "home.arpa" ];
+      };
       WebsiteFilter.Block = [
         "*://*.instagram.com/*"
         "*://*.youtube.com/*"
