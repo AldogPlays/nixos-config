@@ -602,6 +602,12 @@ extension or service. After activation, fully quit and reopen LibreWolf to load
 the policies. Unloading inactive tabs can reduce memory pressure, but cannot
 guarantee recovery from a rapidly growing active tab.
 
+I block Instagram and YouTube in LibreWolf to reduce distractions. The same
+Home Manager policy configuration uses the browser's built-in `WebsiteFilter`,
+including YouTube's short links and privacy-enhanced embed domain. It takes
+effect when LibreWolf next starts after activation, without an extension or
+additional service. This policy applies only to LibreWolf.
+
 Printing is enabled in the shared NixOS desktop module, including portable hosts.
 CUPS starts through its socket for application print dialogs. Avahi and
 cups-browsed start at boot to discover network printers and expose local queues

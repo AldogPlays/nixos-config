@@ -407,6 +407,12 @@ in
     policies = {
       DefaultDownloadDirectory = config.xdg.userDirs.download;
       PromptForDownloadLocation = false;
+      WebsiteFilter.Block = [
+        "*://*.instagram.com/*"
+        "*://*.youtube.com/*"
+        "*://*.youtube-nocookie.com/*"
+        "*://youtu.be/*"
+      ];
       # The pinned Linux build disables automatic low-memory tab unloading.
       Preferences."browser.tabs.unloadOnLowMemory" = {
         Value = true;
