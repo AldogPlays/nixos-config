@@ -3,8 +3,12 @@
 I use this local plugin to map each entire shared screen edge proportionally
 onto its neighbour. It covers dead corners caused by different logical
 resolutions without changing resolution or scale. Outer edges and diagonal-only
-neighbours do not wrap. Relative input within a screen retains Hyprland's normal
-acceleration.
+neighbours do not wrap. I keep Hyprland’s acceleration and multiply relative
+motion by 0.75 on my Acer KG251Q at 1920×1080 logical pixels. It has the
+same physical width as my 2560×1440 screen, so 1920/2560 gives matching
+pointer travel. `pointerDelta` in `geometry.hpp` matches the full display
+description so the adjustment follows the Acer across dock ports. Changing
+the logical resolution disables the adjustment.
 
 Hyprland 0.55.4 has no native setting or Lua mouse-motion event for this behavior.
 The plugin hooks `CPointerManager::move`, preserving the original function for

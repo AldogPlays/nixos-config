@@ -112,7 +112,10 @@ The local [full-edge cursor plugin](../packages/hyprland-full-edges/README.md)
 maps the full edge proportionally to the adjacent screen, including corners
 outside the geometrically overlapping section. Moving upward from anywhere on
 the P2510S reaches the Acer; moving left reaches the laptop. Outer edges do not
-wrap. It loads inside the pinned Hyprland, with no additional service. Pointer
+wrap. On my upper Acer only, the plugin scales relative mouse and touchpad
+movement to 75% at 1920×1080. This matches pointer travel on the equally
+wide P2510S while keeping both screens at native resolution and 1× scale.
+It loads inside the pinned Hyprland, with no additional service. Pointer
 constraints, session locking, and absolute touch/pen input retain native behavior.
 
 `dotfiles/hypr/workspace-groups.lua` coordinates ten numbered desktops across all

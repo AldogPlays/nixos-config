@@ -32,10 +32,14 @@ void move(CPointerManager* pointer, const Vector2D& delta) {
         else others.push_back(box(m));
     }
     if (source && std::isfinite(delta.x) && std::isfinite(delta.y)) {
-        if (auto destination = FullEdges::cross(box(source), others, p, {delta.x, delta.y})) {
+        const auto screen = box(source);
+        const auto motion = FullEdges::pointerDelta(source->m_description, screen, {delta.x, delta.y});
+        if (auto destination = FullEdges::cross(screen, others, p, motion)) {
             pointer->warpTo({destination->x, destination->y});
             return;
         }
+        original(pointer, {motion.x, motion.y});
+        return;
     }
     original(pointer, delta);
 }
@@ -55,7 +59,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
     }
     if (!motionHook || !motionHook->hook())
         throw std::runtime_error("full-edges: unable to hook relative pointer motion");
-    return {"full-edges", "Proportional mouse crossing across entire adjacent monitor edges", "nixos-config", "1.0"};
+    return {"full-edges", "Proportional edge crossing and per-display pointer travel", "nixos-config", "1.1"};
 }
 APICALL EXPORT void PLUGIN_EXIT() {
     if (motionHook) HyprlandAPI::removeFunctionHook(owner, motionHook);

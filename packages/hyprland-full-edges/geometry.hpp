@@ -3,11 +3,18 @@
 #include <algorithm>
 #include <cmath>
 #include <optional>
+#include <string_view>
 #include <vector>
 
 namespace FullEdges {
 struct Point { double x, y; };
 struct Box { double x, y, w, h; };
+// Match the lower panel only at the Acer's original logical resolution.
+inline Point pointerDelta(std::string_view description, Box screen, Point delta) {
+    if (description == "Acer Technologies KG251Q T8ZAA0048563" && screen.w == 1920 && screen.h == 1080)
+        return {delta.x * 0.75, delta.y * 0.75};
+    return delta;
+}
 inline bool contains(Box b, Point p) {
     return p.x >= b.x && p.x < b.x + b.w && p.y >= b.y && p.y < b.y + b.h;
 }

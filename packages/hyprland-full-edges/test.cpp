@@ -4,6 +4,16 @@
 using namespace FullEdges;
 int main() {
     Box laptop{-1920, 120, 1920, 1200}, bottom{0, 0, 2560, 1440}, top{320, -1080, 1920, 1080};
+    constexpr auto acer = "Acer Technologies KG251Q T8ZAA0048563";
+    auto motion = pointerDelta(acer, top, {-0.5, 4});
+    assert(motion.x == -0.375 && motion.y == 3);
+    assert(pointerDelta("another 1080p display", top, {4, 0}).x == 4);
+    assert(pointerDelta("BOE NV140WUM-N4H", laptop, {4, 0}).x == 4);
+    assert(pointerDelta("P2510S", bottom, {4, 0}).x == 4);
+    assert(pointerDelta(acer, {0, -1440, 2560, 1440}, {4, 0}).x == 4);
+    // The reduced movement must also determine when the pointer crosses.
+    assert(!cross(top, {bottom}, {1280, -3.5}, motion));
+    assert(cross(top, {bottom}, {1280, -2.5}, motion));
     // The extreme upper corners of the lower screen have no geometric overlap.
     auto p = cross(bottom, {top, laptop}, {2500, 1}, {0, -5});
     assert(p && p->x > 2190 && p->x < 2240 && p->y == -2);

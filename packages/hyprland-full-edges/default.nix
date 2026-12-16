@@ -2,7 +2,7 @@
 
 hyprlandPlugins.mkHyprlandPlugin {
   pluginName = "full-edges";
-  version = "1.0";
+  version = "1.1";
   src = ./.;
   dontUseCmakeConfigure = true;
   buildPhase = ''
