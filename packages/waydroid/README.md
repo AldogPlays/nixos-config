@@ -16,8 +16,7 @@ configured by the repository.
 I update the URLs and hashes deliberately when changing Android or Aurora
 versions. I update these read-only images through Nix rather than `waydroid
 upgrade`. Existing Android data is preserved during routine system rebuilds;
-image migrations need separate testing. See [Waydroid
-usage](../../docs/waydroid.md).
+image migrations need separate testing.
 
 ## YV12 graphics layout
 

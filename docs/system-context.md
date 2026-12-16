@@ -205,8 +205,7 @@ an Android media-index scan only while the container is running. This handles
 host writes that bypass Android's emulated-storage notifications; existing
 nested directories require a manual scan. Images and the Aurora APK are pinned
 in `packages/waydroid/default.nix`; no APKs, Android images or account data are
-committed to Git. See [Waydroid](waydroid.md) for setup, stopping Android,
-updates and runtime validation limits. The vendor image includes a small YV12
+committed to Git. The vendor image includes a small YV12
 layout adapter for Instagram's native graphics crash, preserving GPU
 acceleration. It corrects video-plane metadata around the pinned minigbm
 backend. The repair lives in the immutable vendor image so switching generations
@@ -224,8 +223,7 @@ changes should preserve that baseline.
 
 I keep the manual build/update workflow, signing-key requirements, exact input
 pins, and verification limits in the [Instagram package guide](../packages/instagram-reels/README.md).
-The [Waydroid guide](waydroid.md) covers launchers, photo access, volume, and
-per-window scrolling. Private keys, original APKs, and account data stay outside
+Private keys, original APKs, and account data stay outside
 Git and the Nix store. The clone is updated manually, independently of normal
 Play/Aurora updates; it does not block every alternate route into feed content.
 

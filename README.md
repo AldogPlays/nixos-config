@@ -22,9 +22,8 @@ defaults reflect my hardware and preferences.
 | Laptop policies | Automatic power profiles, battery conservation, and memory-pressure safeguards |
 
 My [desktop guide](docs/desktop.md) covers the controls and applications. I
-explain the theme adapters in [theme/README.md](theme/README.md), the wallpaper
-renderer in [workspace wallpapers](docs/wallpapers.md), and my Android setup in
-[Waydroid](docs/waydroid.md).
+explain the theme adapters in [theme/README.md](theme/README.md) and the
+wallpaper renderer in [workspace wallpapers](docs/wallpapers.md).
 
 ## How I organize it
 
@@ -113,7 +112,7 @@ workflow.
 
 ## My notes
 
-- **Setup and daily use:** [Installation](docs/installation.md), [desktop](docs/desktop.md), and [Waydroid](docs/waydroid.md).
+- **Setup and daily use:** [Installation](docs/installation.md) and [desktop](docs/desktop.md).
 - **Appearance:** [Shared themes](theme/README.md) and [workspace wallpapers](docs/wallpapers.md).
 - **Maintenance:** [Updates and recovery](docs/maintenance.md), [homelab VPN](docs/homelab-vpn.md), and [security](SECURITY.md).
 - **Design and history:** [System context](docs/system-context.md) and my [initial migration audit](docs/audit.md).

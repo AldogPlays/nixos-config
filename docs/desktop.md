@@ -269,9 +269,8 @@ RUSTICL_ENABLE=radeonsi darktable-cltest --conf clplatform_rusticl=true
 
 ### Android apps and photo uploads
 
-For Android applications and Dolphin's **Waydroid** sidebar entry, see
-[Waydroid and photo uploads](waydroid.md). Android starts on demand; stop its
-session when finished to release its memory.
+I use Dolphin's **Waydroid** sidebar entry to share photos with Android apps.
+Android starts on demand. I stop the session when finished to release its memory.
 
 ### LibreWolf content filtering
 
