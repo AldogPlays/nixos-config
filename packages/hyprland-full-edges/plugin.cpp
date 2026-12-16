@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "geometry.hpp"
+#include <ranges>
 #include <stdexcept>
 #include <hyprland/src/plugins/PluginAPI.hpp>
 #include <hyprland/src/plugins/HookSystem.hpp>
@@ -12,8 +13,9 @@ namespace {
 HANDLE owner;
 CFunctionHook* motionHook = nullptr;
 using Move = void (*)(CPointerManager*, const Vector2D&);
-FullEdges::Box box(PHLMONITOR m) {
-    return {m->m_position.x, m->m_position.y, m->m_size.x, m->m_size.y};
+FullEdges::Output output(const PHLMONITOR& m) {
+    return {{m->m_position.x, m->m_position.y, m->m_size.x, m->m_size.y},
+            m->m_description, m->m_enabled, m->m_dpmsStatus, m->isMirror()};
 }
 void move(CPointerManager* pointer, const Vector2D& delta) {
     auto original = reinterpret_cast<Move>(motionHook->m_original);
@@ -22,26 +24,13 @@ void move(CPointerManager* pointer, const Vector2D& delta) {
         original(pointer, delta);
         return;
     }
-    auto position = pointer->position();
-    FullEdges::Point p{position.x, position.y};
-    PHLMONITOR source;
-    std::vector<FullEdges::Box> others;
-    for (auto m : g_pCompositor->m_monitors) {
-        if (!m->m_enabled || !m->m_dpmsStatus || m->isMirror()) continue;
-        if (FullEdges::contains(box(m), p)) source = m;
-        else others.push_back(box(m));
-    }
-    if (source && std::isfinite(delta.x) && std::isfinite(delta.y)) {
-        const auto screen = box(source);
-        const auto motion = FullEdges::pointerDelta(source->m_description, screen, {delta.x, delta.y});
-        if (auto destination = FullEdges::cross(screen, others, p, motion)) {
-            pointer->warpTo({destination->x, destination->y});
-            return;
-        }
-        original(pointer, {motion.x, motion.y});
-        return;
-    }
-    original(pointer, delta);
+    const auto position = pointer->position();
+    const auto motion = FullEdges::route(g_pCompositor->m_monitors | std::views::transform(output),
+                                         {position.x, position.y}, {delta.x, delta.y});
+    if (motion.destination)
+        pointer->warpTo({motion.destination->x, motion.destination->y});
+    else
+        original(pointer, {motion.delta.x, motion.delta.y});
 }
 }
 

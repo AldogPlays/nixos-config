@@ -5,6 +5,21 @@ using namespace FullEdges;
 int main() {
     Box laptop{-1920, 120, 1920, 1200}, bottom{0, 0, 2560, 1440}, top{320, -1080, 1920, 1080};
     constexpr auto acer = "Acer Technologies KG251Q T8ZAA0048563";
+    const Output upper{top, acer}, lower{bottom, "P2510S"};
+    auto result = route(std::vector{upper, lower}, {1280, -10}, {4, -8});
+    assert(!result.destination && result.delta.x == 3 && result.delta.y == -6);
+    result = route(std::vector{upper, lower}, {1280, -1}, {0, 4});
+    assert(result.destination && result.destination->x == 1280 && result.destination->y == 2);
+    for (auto inactive : {Output{top, acer, false}, Output{top, acer, true, false},
+                          Output{top, acer, true, true, true}}) {
+        auto outputs = std::vector{inactive, lower};
+        auto from = route(outputs, {1280, -1}, {0, 4});
+        assert(!from.destination && from.delta.y == 4);
+        assert(!route(outputs, {1280, 1}, {0, -4}).destination);
+    }
+    assert(!route(std::vector{upper, lower}, {0, -20}, {0, 40}).destination);
+    auto invalid = route(std::vector{upper, lower}, {1280, -1}, {NAN, 4});
+    assert(!invalid.destination && std::isnan(invalid.delta.x) && invalid.delta.y == 4);
     auto motion = pointerDelta(acer, top, {-0.5, 4});
     assert(motion.x == -0.375 && motion.y == 3);
     assert(pointerDelta("another 1080p display", top, {4, 0}).x == 4);

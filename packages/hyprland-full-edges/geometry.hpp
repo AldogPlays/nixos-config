@@ -50,4 +50,29 @@ inline std::optional<Point> cross(Box source, const std::vector<Box>& others, Po
     }
     return result;
 }
+
+struct Output {
+    Box bounds;
+    std::string_view description;
+    bool enabled = true, awake = true, mirrored = false;
+};
+struct Motion {
+    Point delta;
+    std::optional<Point> destination;
+};
+
+// Consume a lazy view of the compositor's outputs in their original order.
+inline Motion route(auto&& outputs, Point position, Point delta) {
+    if (!std::isfinite(delta.x) || !std::isfinite(delta.y)) return {delta, {}};
+    std::optional<Output> source;
+    std::vector<Box> others;
+    for (const auto& output : outputs) {
+        if (!output.enabled || !output.awake || output.mirrored) continue;
+        if (contains(output.bounds, position)) source = output;
+        else others.push_back(output.bounds);
+    }
+    if (!source) return {delta, {}};
+    const auto motion = pointerDelta(source->description, source->bounds, delta);
+    return {motion, cross(source->bounds, others, position, motion)};
+}
 }

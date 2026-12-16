@@ -20,7 +20,9 @@ neighbours on one edge use the first crossing in monitor order.
 The plugin uses Nixpkgs' `mkHyprlandPlugin` and refuses a compositor ABI mismatch.
 `home/jeffreyc/desktop.nix` builds it and the managed Hyprland Lua file loads it.
 No process, polling loop, input-device permission or service is added. The package
-build runs `test.cpp` against the pure mapping logic in `geometry.hpp`.
+build runs `test.cpp` against `route` in `geometry.hpp`, including source
+selection, inactive outputs, pointer travel and edge crossings. The hook
+keeps the compositor safety checks and applies the resulting move or warp.
 
 When I upgrade Hyprland, I review the pointer hook API and test crossing,
 dragging, constrained games and lock-screen input. To disable it live, I use

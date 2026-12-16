@@ -175,6 +175,10 @@
           lua ${./tests/test_audio_fallback.lua} ${pkgs.wireplumber}/share/wireplumber/scripts
           touch "$out"
         '';
+        browser-pip = pkgs.runCommand "browser-pip-checks" { nativeBuildInputs = [ pkgs.lua ]; } ''
+          lua ${./tests/test_browser_pip.lua} ${./dotfiles/hypr/browser-pip.lua}
+          touch "$out"
+        '';
         workspace-groups = pkgs.runCommand "workspace-group-checks" { nativeBuildInputs = [ pkgs.lua ]; } ''
           luac -p ${./dotfiles/hypr/workspace-groups.lua}
           lua ${./tests/test_workspace_groups.lua} ${./dotfiles/hypr/workspace-groups.lua}

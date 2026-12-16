@@ -823,7 +823,7 @@ leaving a readable, muted “No notifications” label.
 - I keep explicitly modal windows and recognized Firefox-family PiP opaque.
   PiP matching uses the known class and exact English title, with initial sizing
   applied once so manual resizing remains available. A non-consuming left-button
-  binding in the same Lua file starts native dragging only inside a focused,
+  binding in `dotfiles/hypr/browser-pip.lua` starts native dragging only inside a focused,
   floating browser PiP. Clicks still reach its player controls; dragging a control
   also moves the window. Other windows retain Meta+drag. I do not treat every
   floating window or extension window as a modal dialog.

@@ -406,6 +406,7 @@ in
         "@BLUR_VIBRANCY@"
         "@FOCUSED_OPACITY@"
         "@UNFOCUSED_OPACITY@"
+        "@BROWSER_PIP@"
         "@WAYBAR_POLICY@"
         "@WAYBAR_SYSTEMCTL@"
         "@WALLPAPER_POLICY@"
@@ -438,6 +439,7 @@ in
         (toString theme.material.blur.vibrancy)
         (toString theme.material.focusedOpacity)
         (toString theme.material.unfocusedOpacity)
+        "${../../dotfiles/hypr/browser-pip.lua}"
         "${../../dotfiles/hypr/waybar-policy.lua}"
         "${pkgs.systemd}/bin/systemctl"
         "${../../dotfiles/hypr/wallpaper-policy.lua}"

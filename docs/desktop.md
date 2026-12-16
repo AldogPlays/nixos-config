@@ -538,7 +538,8 @@ without forcing position or pin state. Manual resizing remains available; a
 config reload reapplies the default once. I can left-click and drag a floating
 PiP window without Meta. Ordinary clicks still reach the player; dragging a
 player control can also move the window. Meta+left-drag remains available for
-other windows. PiP matching uses the browser class and
+other windows. `dotfiles/hypr/browser-pip.lua` owns the rule, initial sizing
+and drag binding. It matches the browser class and
 exact English `Picture-in-Picture` title; other apps/localizations may need
 additional verified identifiers. Unmarked dialogs cannot be identified
 generically by this rule.
