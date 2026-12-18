@@ -22,6 +22,10 @@ Individual Reel links and videos elsewhere in
 Instagram are not globally blocked; this is a navigation restriction, not a
 network content filter.
 
+I keep Search but hide the recommendation grid on its Explore landing screen.
+The patch hides the grid container separately from the search bar. It doesn't
+filter search results or prevent Instagram from fetching recommendations.
+
 The messaging header also omits the Blend button and its add/invite variant.
 The local Blend hook changes four boolean results only in the native thread-header
 builder: the existing-Blend entrypoint, two creation checks, and the per-thread
@@ -55,7 +59,7 @@ nix run .#instagram-reels-patch -- ~/.local/state/instagram-reels/original
 
 The signed result is `~/.local/state/instagram-reels/instagram-reels.apk` by
 default; `--output /path/to/file.apk` overrides it. Builds stage in a private
-directory beside the output. Only a successful report containing exactly the four
+directory beside the output. Only a successful report containing exactly the five
 selected patches and successful patch/rebuild/sign steps can replace the output.
 The previous output is retained as `instagram-reels.previous.apk` (or
 `<custom-output-stem>.previous.apk`). Failed builds preserve the existing output
@@ -163,6 +167,7 @@ remain outside Git and the Nix store.
 | Tab selection/history | `feed_viewpager_empty_tabs`, `NavigationController.pushTabFragment`; redirect Home/Reels to Direct |
 | Reels pager | `ClipsViewPagerImpl_getViewAtIndex`; exactly one `ViewPager2` field |
 | Reels refresh | `ClipsSwipeRefreshLayout.onInterceptTouchEvent(MotionEvent)`; return false |
+| Explore landing screen | Match `onViewCreated` using `ExploreFragment.inflateActionBar`. After layout setup, hide and collapse `refreshable_container` (`0x7f0b3568` in the pinned APK). Recheck this resource ID and the separate search bar on upgrade. |
 | Messaging Blend | `show_blends_add_icon_for_thread` plus Context/UserSession/Capabilities parameter prefix; resolve the Blend utility through `android_purge_26_q2_BlendUtil_shouldBadge`, then follow native calls and require exactly four UI-result substitutions |
 
 Unknown or ambiguous matches must fail. For a new Instagram release, inspect the

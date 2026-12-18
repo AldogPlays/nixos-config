@@ -109,12 +109,14 @@ class InstagramPatchTests(unittest.TestCase):
             result = self.successful_command(command, **kwargs)
             report_path = Path(command[command.index("-r") + 1])
             report = json.loads(report_path.read_text())
-            report["appliedPatches"].remove("Local hide messaging Blend button")
+            report["appliedPatches"].remove(missing)
             report_path.write_text(json.dumps(report))
             return result
-        with self.assertRaises(SystemExit):
-            self.run_build(incomplete)
-        self.assert_working_preserved()
+        for missing in ("Local hide messaging Blend button", "Local hide Explore recommendations"):
+            with self.subTest(missing=missing):
+                with self.assertRaises(SystemExit):
+                    self.run_build(incomplete)
+                self.assert_working_preserved()
 
     def test_wrong_input_is_rejected_before_running_patcher(self):
         (self.originals / "base.apk").write_bytes(b"different release")

@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -28,6 +29,12 @@ private object Navigation : Fingerprint(
     ),
 )
 private object ReelPager : Fingerprint(strings = listOf("ClipsViewPagerImpl_getViewAtIndex"))
+private object ExploreView : Fingerprint(
+    name = "onViewCreated",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;"),
+    returnType = "V",
+    strings = listOf("ExploreFragment.inflateActionBar"),
+)
 private object Startup : Fingerprint(
     strings = listOf("MainActivityAccountHelper.STARTUP_TAB"),
     parameters = listOf("Landroid/content/Intent;", "Lcom/instagram/common/session/UserSession;", "Z"),
@@ -53,6 +60,41 @@ private object BlendUtil : Fingerprint(strings = listOf("android_purge_26_q2_Ble
 private const val SUPPORTED_VERSION = "@INSTAGRAM_VERSION@"
 private const val SUPPORTED_CODE = "@INSTAGRAM_VERSION_CODE@"
 private fun compatibility() = LocalCompatibility.create(SUPPORTED_VERSION)
+
+val hideExplore = bytecodePatch(name = "Local hide Explore recommendations", default = false) {
+    compatibleWith(compatibility())
+    execute {
+        require(packageMetadata.versionName == SUPPORTED_VERSION && packageMetadata.versionCode == SUPPORTED_CODE)
+        val method = ExploreView.matchAll(0..Int.MAX_VALUE).single().method
+        require(!AccessFlags.STATIC.isSet(method.accessFlags))
+        require(requireNotNull(method.implementation).registerCount >= 6)
+        // Wait for Explore to inflate its refresh container. Use the fragment
+        // receiver of the final call because parameter registers can be reused.
+        val end = method.instructions.withIndex().single { it.value.opcode == Opcode.RETURN_VOID }.index
+        val call = method.instructions.elementAt(end - 1)
+        require(call.opcode == Opcode.INVOKE_VIRTUAL)
+        require(((call as ReferenceInstruction).reference as MethodReference).name == "applyLargeScreenPresentationMode")
+        val fragment = (call as FiveRegisterInstruction).registerC
+        method.replaceInstruction(end, "move-object/from16 v0, v$fragment")
+        // Loading can restore visibility. Keep the grid at zero height even then.
+        method.addInstructions(end + 1, """
+            invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->requireView()Landroid/view/View;
+            move-result-object v0
+            const v1, 0x7f0b3568
+            invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+            move-result-object v0
+            if-eqz v0, :explore_continue
+            invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup${'$'}LayoutParams;
+            move-result-object v1
+            const/4 v2, 0x0
+            iput v2, v1, Landroid/view/ViewGroup${'$'}LayoutParams;->height:I
+            const/16 v2, 0x8
+            invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+            :explore_continue
+            return-void
+        """)
+    }
+}
 
 val hideFeeds = bytecodePatch(name = "Local hide Home and Reels navigation", default = false) {
     compatibleWith(compatibility())

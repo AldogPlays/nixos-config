@@ -189,6 +189,10 @@ package and Nix-managed VANILLA Android images. Its root D-Bus controller runs
 on demand. A guarded initialization oneshot prepares images during
 activation or boot; Home Manager owns one on-demand Android session.
 Aurora Store is a pinned, normal Android app installed through `waydroid-setup`.
+The same command sets and verifies `persist.waydroid.suspend=false`. Android
+counted a container freeze against Instagram's broadcast deadline and kept
+reopening the warning after I pressed Wait. I accept the extra idle power use
+while Android is running. I can still stop it from the Waydroid launcher.
 Android apps, permissions and accounts remain user-managed data. No Google
 services, root-management, camera or location-forwarding stack is installed.
 The running Lenovo kernel has Binder IPC and Binderfs built in, so this setup
@@ -215,8 +219,9 @@ buffer tests and Instagram startup were verified on 2026-10-29. I also checked
 normal video/Reels playback, but I have not completed the full photo-upload
 check.
 
-I use a separately signed Instagram clone with Home/Reels navigation and thread-header
-Blend controls removed. Direct is the default tab; the original app stays disabled
+I use a separately signed Instagram clone without Home/Reels navigation, the
+Explore recommendation grid or thread-header Blend controls. Search stays
+available. Direct is the default tab; the original app stays disabled
 and hidden for recovery. I keep normal desktop tiling and Android's saved light
 appearance. I was satisfied with the Home/Reels behavior on 2026-11-01; narrow UI
 changes should preserve that baseline.

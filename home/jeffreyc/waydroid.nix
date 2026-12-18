@@ -29,6 +29,13 @@ let
         echo 'Android did not become ready. Check journalctl --user -u waydroid-session.' >&2
         exit 1
       fi
+      # Android counts container sleep against pending broadcast deadlines.
+      # Persist this for direct app launches as well as systemd sessions.
+      waydroid prop set persist.waydroid.suspend false
+      if [[ "$(waydroid prop get persist.waydroid.suspend)" != false ]]; then
+        echo 'Could not disable Waydroid suspension.' >&2
+        exit 1
+      fi
       if ! waydroid app list | grep -q 'packageName: com.aurora.store$'; then
         waydroid app install /etc/waydroid-extra/aurora-store.apk
       fi

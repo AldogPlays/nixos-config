@@ -14,6 +14,7 @@ import zipfile
 
 PATCHES = (
     "Local hide Home and Reels navigation",
+    "Local hide Explore recommendations",
     "Local stop Reels scrolling",
     "Local hide messaging Blend button",
     "Clone",
